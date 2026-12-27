@@ -1,6 +1,6 @@
 # React and Next.js bugs, fixed
 
-10 bugs I see again and again in React and Next.js apps.
+10 common bugs in React and Next.js apps.
 Each folder has the broken code, the fix, and a test that proves both.
 
 | #   | What you see                                                                      | The cause                               |

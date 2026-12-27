@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
-import { Todos as Broken } from "./Broken";
-import { Todos as Fixed } from "./Fixed";
+import { Invoices as Broken } from "./Broken";
+import { Invoices as Fixed } from "./Fixed";
 
 it("broken: the click does nothing on the screen", async () => {
   render(<Broken />);

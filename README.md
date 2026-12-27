@@ -1,7 +1,17 @@
-# React and Next.js bugs, fixed
+# Mistri
 
-10 common bugs in React and Next.js apps.
-Each folder has the broken code, the fix, and a test that proves both.
+Ten common bugs in React and Next.js apps. Each one with the broken code, the fix, and a test that proves both.
+You can try all of them, broken and repaired, side by side.
+
+**[Take a tool](https://mmhfs-hub.github.io/react-nextjs-bug-fixes/)**
+
+[![Ten tools hang on a yellow wall, one for each bug. The broken app and the repaired one run side by side, and a click in one of them happens in both](docs/mistri.webp)](https://mmhfs-hub.github.io/react-nextjs-bug-fixes/)
+
+Click or type in one app, and the other one gets the same click. So you see in a second what is wrong, and what the repaired lines change.
+
+> My own project. Mistri is Urdu for the man who repairs things.
+
+## The bugs
 
 | #   | What you see                                                                      | The cause                               |
 | --- | --------------------------------------------------------------------------------- | --------------------------------------- |
@@ -16,24 +26,34 @@ Each folder has the broken code, the fix, and a test that proves both.
 | 9   | [It works on my computer, but not on Vercel](bugs/09-missing-env-variable)        | An environment variable is missing      |
 | 10  | [An API route answers 500, or saves nonsense](bugs/10-bad-request-answers-500)    | The request is not checked              |
 
-## Why there is a test for the broken code too
+## What makes it hard
 
-A fix is only a fix when you can see the bug without it.
-So every test first shows the problem in the broken version, and then that it is gone in the fixed one.
+**Nothing on the page is acted.** The apps are the files from [`bugs/`](bugs), not copies of them. When the page of bug 1 turns white, React has really crashed. The numbers above the apps are counted while they run.
+
+**Two apps, one hand.** Each app runs in its own frame, so a crash or a flood of requests stays there. What you do in one is found by its name in the other and done there too, also when the two look different by now. See [`lab/app/hand.ts`](lab/app/hand.ts).
+
+**A server for every bug.** Slow answers, a 503, a server in another time zone, a missing variable: a few lines in [`lab/app/stages/`](lab/app/stages) play what is needed to see the bug, and nothing leaves the browser. For bug 7, the page is first written by the server part of React, and then taken over by the browser part.
+
+**Every bug is proven twice.** A fix is only a fix when you can see the bug without it. So every test first shows the problem in the broken version, and then that it is gone in the fixed one. A second test opens the page in real Chrome and reads what a visitor reads.
+
+## Run it on your computer
+
+You need Node.js 22.18 or newer.
 
 ```bash
 npm install
-npm test
+npm run dev
 ```
 
-You need Node.js 22 or newer. The tests run React 19 with Vitest and Testing Library.
+| Command                | What it does                             |
+| ---------------------- | ---------------------------------------- |
+| `npm test`             | Proves every bug and every fix           |
+| `npm run test:browser` | Tries all ten on the page in real Chrome |
+| `npm run types`        | Checks the types                         |
+| `npm run build`        | Builds the page                          |
 
-## Got a bug like this?
-
-Send me the error message, the steps that cause it, and the code around it. You get the fixed files, a short explanation and the steps to check it.
-
-**Muhammad Hammad**, full stack developer: [Fiverr](https://www.fiverr.com/hammadwebexpert) · [CodesKitchen](https://codeskitchen.com) · [more projects](https://github.com/MMHFS-Hub)
+It runs with React 19.
 
 ## License
 
-[MIT](LICENSE). Use the code as you like.
+[MIT](LICENSE). Use the code as you like. The Urdu letters in the logo are from [Noto Nastaliq Urdu](lab/page/fonts/NotoNastaliqUrdu-LICENSE.txt).

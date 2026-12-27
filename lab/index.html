@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mistri | React and Next.js bugs, repaired</title>
+    <meta
+      name="description"
+      content="Ten real bugs in React and Next.js. The broken app and the repaired one run side by side, and every click counts for both."
+    />
+    <meta name="theme-color" content="#e9ad2c" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta
+      property="og:title"
+      content="Mistri | React and Next.js bugs, repaired"
+    />
+    <meta
+      property="og:description"
+      content="Ten real bugs. The broken app and the repaired one run side by side, and every click counts for both."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://mmhfs-hub.github.io/react-nextjs-bug-fixes/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="./"
+        >Mistri <span lang="ur" dir="rtl" aria-hidden="true">مستری</span></a
+      >
+      <p>Take a tool, and see how the bug is repaired.</p>
+      <a href="https://github.com/MMHFS-Hub/react-nextjs-bug-fixes"
+        >See the code</a
+      >
+    </header>
+
+    <main>
+      <nav id="board" aria-label="Ten bugs"></nav>
+
+      <article class="card">
+        <div class="title">
+          <img id="tool" alt="" />
+          <h1 id="title"></h1>
+          <div class="buttons">
+            <button id="show" type="button">Show me</button>
+            <button id="again" type="button">Start again</button>
+          </div>
+        </div>
+
+        <section class="side" data-side="broken">
+          <div class="head">
+            <h2>Before</h2>
+            <dl></dl>
+          </div>
+          <div class="app">
+            <iframe title="The app with the bug"></iframe>
+            <p class="problem"></p>
+          </div>
+          <p class="words"></p>
+          <pre><code></code></pre>
+        </section>
+
+        <section class="side" data-side="fixed">
+          <div class="head">
+            <h2>After</h2>
+            <dl></dl>
+          </div>
+          <div class="app">
+            <iframe title="The repaired app"></iframe>
+            <p class="problem"></p>
+          </div>
+          <p class="words"></p>
+          <pre><code></code></pre>
+        </section>
+      </article>
+    </main>
+    <script type="module" src="./page/main.ts"></script>
+  </body>
+</html>

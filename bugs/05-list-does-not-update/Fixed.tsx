@@ -1,18 +1,18 @@
 import { useState } from "react";
 
-export function Todos() {
-  const [todos, setTodos] = useState(["Call the client"]);
+export function Invoices() {
+  const [invoices, setInvoices] = useState(["Invoice 1"]);
 
   function add() {
-    setTodos((current) => [...current, "Send the invoice"]);
+    setInvoices((current) => [...current, `Invoice ${current.length + 1}`]);
   }
 
   return (
     <>
       <button onClick={add}>Add</button>
       <ul>
-        {todos.map((todo) => (
-          <li key={todo}>{todo}</li>
+        {invoices.map((invoice) => (
+          <li key={invoice}>{invoice}</li>
         ))}
       </ul>
     </>
